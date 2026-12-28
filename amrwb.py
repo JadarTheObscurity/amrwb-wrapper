@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import ctypes
+import sys
 from pathlib import Path
 
 import numpy as np
 
 
-LIBRARY = (Path(__file__).resolve().parent / "libamrwb.dylib")
+LIBRARY = Path(__file__).resolve().parent / (
+    "libamrwb.dylib" if sys.platform == "darwin" else "libamrwb.so")
 
 RATE = 16000
 FRAME = 320             # samples in one AMR-WB frame (20 ms)

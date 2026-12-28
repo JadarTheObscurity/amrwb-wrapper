@@ -1,3 +1,3 @@
 ```
-make -C amrwb
+make -C amrwb-wrapper
 ```
