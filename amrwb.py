@@ -27,7 +27,7 @@ def load_library() -> ctypes.CDLL:
     return lib
 
 
-class Encoder:
+class AmrwbEncoder:
     """Keeps the codec state from one frame to the next."""
 
     def __init__(self, mode: int) -> None:
@@ -43,7 +43,7 @@ class Encoder:
         return out.raw[:size]
 
 
-class Decoder:
+class AmrwbDecoder:
     def __init__(self) -> None:
         self.lib = load_library()
         self.state = self.lib.D_IF_init()
